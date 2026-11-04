@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria José Cancelado</title>
+<style>
+  :root {
+    --tropical-pink: #FF6F91;
+    --tropical-red: #FF4E50;
+    --tropical-orange: #FF9A3C;
+    --tropical-yellow: #FFD166;
+    --ink: #2a1a1a;
+    --muted: #7a5a52;
+    --card-bg: #ffffff;
+    --bg: #fff8f1;
+    --accent: #E8455A;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(90deg, var(--tropical-pink), var(--tropical-orange));
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.8rem;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+  }
+
+  nav a:hover {
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* HERO */
+  header.hero {
+    background: linear-gradient(160deg, var(--tropical-yellow) 0%, var(--tropical-orange) 45%, var(--tropical-pink) 100%);
+    padding: 4rem 1.5rem 3rem;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    margin: 0.2rem 0 0.3rem;
+    font-size: 2.3rem;
+  }
+
+  .hero p.tagline {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+  .hero .contact-links {
+    margin-top: 1.1rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero .contact-links a {
+    text-decoration: none;
+    background: white;
+    color: var(--accent);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: transform 0.15s ease;
+  }
+
+  .hero .contact-links a:hover {
+    transform: translateY(-2px);
+  }
+
+  /* SECTIONS */
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  section {
+    padding-top: 3rem;
+    scroll-margin-top: 4.5rem;
+  }
+
+  section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  section h2 .emoji { font-size: 1.4rem; }
+
+  /* TILES / CARDS */
+  .tile {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--tropical-orange);
+  }
+
+  .tile-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    align-items: baseline;
+  }
+
+  .tile-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .tile-header .meta {
+    color: var(--muted);
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .tile .role {
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0.2rem 0 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .tile ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.2rem;
+  }
+
+  .tile li {
+    margin-bottom: 0.4rem;
+    color: #30414c;
+  }
+
+  .tile .note {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+  }
+
+  /* grid for additional info */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  .pill {
+    background: var(--tropical-yellow);
+    color: var(--ink);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 600px) {
+    nav { gap: 1rem; }
+    .hero h1 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#education">Education</a>
+  <a href="#experience">Experience</a>
+  <a href="#more">More About Me</a>
+</nav>
+
+<header class="hero">
+  <img src="foto cv.jpeg" alt="Maria José Cancelado" class="avatar">
+  <h1>Maria José Cancelado</h1>
+  <p class="tagline">MBA Candidate @ Columbia Business School · Ex-McKinsey Business Analyst</p>
+  <div class="contact-links">
+    <a href="mailto:mjcancelado97@gmail.com">✉️ Email</a>
+    <a href="https://www.linkedin.com/in/maria-jose-cancelado/" target="_blank" rel="noopener">💼 LinkedIn</a>
+    <a href="https://github.com/mjcancelado" target="_blank" rel="noopener">💻 GitHub</a>
+  </div>
+</header>
+
+<main>
+
+  <section id="education">
+    <h2><span class="emoji">🎓</span> Education</h2>
+
+    <div class="tile">
+      <div class="tile-header">
+        <h3>Columbia Business School</h3>
+        <span class="meta">New York, US · Jan 2026 – present</span>
+      </div>
+      <p class="role">Master of Business Administration (STEM Designated) — Candidate, Class of 2027</p>
+    </div>
+
+    <div class="tile">
+      <div class="tile-header">
+        <h3>CESA – Colegio de Estudios Superiores de Administración</h3>
+        <span class="meta">Bogotá, Colombia · Jan 2017 – Oct 2021</span>
+      </div>
+      <p class="role">Bachelor in Business Administration</p>
+      <p class="note">Graduated Magna Cum Laude · Dean's List (Matrícula de Honor), Jan 2018 · Winner – Spirit of Entrepreneurship Fair (2018): first place for audience votes and best research</p>
+    </div>
+
+    <div class="tile">
+      <div class="tile-header">
+        <h3>Università Cattolica del Sacro Cuore</h3>
+        <span class="meta">Milan, Italy · Aug 2019 – Dec 2019</span>
+      </div>
+      <p class="role">Exchange Program Scholarship Recipient</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2><span class="emoji">💼</span> Professional Experience</h2>
+
+    <div class="tile">
+      <div class="tile-header">
+        <h3>McKinsey &amp; Company</h3>
+        <span class="meta">Colombia, Ecuador &amp; Peru</span>
+      </div>
+
+      <p class="role">Business Analyst · May 2024 – Present</p>
+      <ul>
+        <li>Led the go-to-market and monetization strategy of a new business in the fintech sector, generating 75% of revenue (+US$5M) and driving financial inclusion for +5M users and +450K microenterprises</li>
+        <li>Implemented digital and commercial transformation initiatives for a telecommunications, media and technology player, optimizing productivity in sales branches and boosting e-commerce — raising digital sales share from 2% to 20% and +US$40M EBITDA</li>
+        <li>Led the credit card user segmentation strategy for a bank, using analytical models to identify high-propensity customers and optimize campaign targeting, contributing to a 10% revenue uplift in a bank-wide pricing optimization</li>
+      </ul>
+
+      <p class="role" style="margin-top:1rem;">Junior Analyst · May 2022 – May 2024</p>
+      <ul>
+        <li>Delivered the Corporate Banking strategy for the third-largest bank in Colombia, contributing to a transformation that delivered ~US$50M in incremental profit</li>
+        <li>Developed the long-term growth strategy for a multinational corporation in manufacturing and distribution of home and construction goods, estimating an incremental US$209M EBIT within 8 years</li>
+        <li>Orchestrated the go-to-market strategy for a school acquisition and led the PMO for an EdTech venture incubated at McKinsey, enabling funding for the company's future operations</li>
+      </ul>
+    </div>
+
+    <div class="tile">
+      <div class="tile-header">
+        <h3>Citibank Colombia</h3>
+        <span class="meta">Bogotá, Colombia</span>
+      </div>
+
+      <p class="role">Corporate Banking Analyst · Aug 2021 – May 2022</p>
+      <ul>
+        <li>Partnered with four Relationship Managers on product proposals for clients, preparing presentation decks and calculating key metrics for nearly all financial institutions in Colombia</li>
+        <li>Conducted essential components for credit evaluations and due diligence processes for clients with extended credit lines, ensuring continuity of daily operations and episodic business transactions at Citi Colombia</li>
+      </ul>
+
+      <p class="role" style="margin-top:1rem;">Corporate Banking Intern · Jul 2020 – Jul 2021</p>
+      <ul>
+        <li>Conducted due diligence for clients with extended credit lines and analyzed customer databases to generate insights on revenue streams and product performance, ensuring alignment with business context and needs</li>
+      </ul>
+    </div>
+
+    <div class="tile">
+      <div class="tile-header">
+        <h3>CESA – Colegio de Estudios Superiores de Administración</h3>
+        <span class="meta">Bogotá, Colombia · Aug 2017 – Jun 2020</span>
+      </div>
+      <p class="role">Teaching Assistant: Mathematics, Calculus II, Production Engineering, Macroeconomics</p>
+      <ul>
+        <li>Led review and study sessions while assisting faculty in planning, conducting, and grading academic assessments</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="more">
+    <h2><span class="emoji">✨</span> More About Me</h2>
+
+    <div class="grid">
+      <div class="tile">
+        <h3>🌐 Languages</h3>
+        <div class="pill-row">
+          <span class="pill">Spanish — native</span>
+          <span class="pill">English — advanced</span>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>🏄 Interests</h3>
+        <p>Certified scuba diver with dives along South America, half-marathon runner, mountain-biker, and kite-surfer.</p>
+      </div>
+    </div>
+
+    <div class="tile" style="margin-top:1.1rem;">
+      <h3>🤝 Extracurriculars</h3>
+      <ul>
+        <li><strong>Compartamos con Colombia</strong> — Bogotá, Colombia · May 2025 – Present — Co-led a pro bono project at McKinsey for the Centro de Ciencia y Tecnología de Antioquia, guiding the transition to a Value Management Office and designing a change management plan</li>
+        <li><strong>Women in DnA Practice, McKinsey LATAM</strong> — Bogotá, Colombia · Jul 2024 – Dec 2024 — Core team member spearheading initiatives (mentoring sessions, trainings) to increase women's participation in Data & Analytics projects in collaboration with senior firm leaders</li>
+        <li><strong>IMPACTA: CESA Volunteer Group</strong> — Bogotá, Colombia · Aug 2019 – Jul 2021 — Founder and volunteer of the student-led group; organized four events in partnership with local foundations, managing teams of 20+ volunteers</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Made with 💙 by Maria José Cancelado
+</footer>
+
+</body>
+</html>
