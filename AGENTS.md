@@ -18,8 +18,9 @@ Never publish phone number
 - Before deleting or overwriting the CV PDF or photo.
 
 ## Style
-- Creative, approachable tone — this is a corporate one-pager but I want it to highlight from the rest.
--  Different shades of tropical colors: pink, red, orange, yellow.
+- Formal, approachable tone — this is a corporate one-pager but I want it to highlight from the rest.
+-  Different shades of blue, green and gray.
+Make it organized aesthetic and that the picture doesnt take a lot of space
 - Streamlined, single-page navigation (anchor links / tiles), minimal clutter.
 - Mobile-friendly, fast-loading, no heavy frameworks unless asked.
 - Keep CV section order: Education → Professional Experience → Additional Information (Languages, Extracurriculars, Interests).
